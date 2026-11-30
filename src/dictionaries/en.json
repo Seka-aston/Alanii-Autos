@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "Alanii Autos | Buy, sell, tow and service cars in Rwanda",
+    "description": "Cars and trucks for sale in Kigali, fast towing, mobile mechanics, EV charging map and car videos."
+  },
+  "nav": {
+    "buy": "Buy",
+    "sell": "Sell",
+    "tow": "Tow",
+    "service": "Mobile Service",
+    "content": "Content",
+    "evMap": "EV Map",
+    "contact": "Contact",
+    "whatsapp": "WhatsApp",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "tabs": {
+      "find": "Find a car",
+      "sell": "Sell my car",
+      "tow": "Tow a car",
+      "service": "Mobile service"
+    },
+    "searchPlaceholder": "Search by make or model",
+    "budget": "Budget (RWF)",
+    "anyBudget": "Any budget",
+    "bodyType": "Body type",
+    "anyBody": "Any body type",
+    "searchCars": "Search cars",
+    "needHelp": "Need help? WhatsApp us",
+    "sellIntro": "Tell us about your car. Short form now, details later by phone.",
+    "sellCta": "Start selling",
+    "towIntro": "Stuck on the road? Send your location and we come to you.",
+    "towCta": "Request a tow",
+    "serviceIntro": "A mechanic comes to you: oil, battery, diagnostics, tyres.",
+    "serviceCta": "Book a visit",
+    "viewCar": "View car",
+    "eyebrow": "Kigali · New & used cars",
+    "headline": "Drive your next story.",
+    "sub": "Hand-picked cars, each one reviewed on camera before you visit. Plus 24/7 towing, mobile car wash and mechanics who come to you.",
+    "browseStock": "Browse stock",
+    "featured": "Featured",
+    "videoReview": "Video review"
+  },
+  "categories": {
+    "evs": "EVs",
+    "new": "New",
+    "used": "Used",
+    "vans": "Vans",
+    "suvs": "SUVs",
+    "hybrids": "Hybrids",
+    "trucks": "Trucks",
+    "under10m": "Under 10M"
+  },
+  "home": {
+    "offerOfWeek": "Offer of the week",
+    "browseDeals": "Browse deals",
+    "newInStock": "New in stock",
+    "openBudget": "Open budget",
+    "under": "Under",
+    "latestArrivals": "Latest arrivals",
+    "seeAll": "See all",
+    "view": "View",
+    "evTrending": "Electric is trending",
+    "evTrendingSub": "Hot EV deals this month",
+    "saveVsList": "Save {amount} vs list",
+    "trucksForSale": "Trucks for sale",
+    "trucksSub": "Ready for local work or export",
+    "exportEnquiry": "Export enquiry",
+    "latestVideos": "Latest videos",
+    "videosIntro": "Every car we sell gets a full walkaround on our channel. Watch before you visit.",
+    "viewMoreVideos": "View more videos",
+    "quoteForVideo": "Get a quote for your video",
+    "stockStat": "cars in stock",
+    "videoStat": "video reviews",
+    "towStat": "towing & recovery",
+    "reviewStat": "every car on camera",
+    "followTitle": "Follow Alanii Autos",
+    "followSub": "New car reviews every week. Join us on YouTube, Instagram and TikTok.",
+    "follow": "Follow",
+    "subscribe": "Subscribe",
+    "watch": "Watch",
+    "onCamera": "Reviewed on camera",
+    "trustTitle": "Buying a car should feel this easy",
+    "trust1t": "See it before you visit",
+    "trust1b": "Watch a full video walkaround of the exact car, inside and out.",
+    "trust2t": "Honest prices in RWF",
+    "trust2b": "Clear prices with USD and CNY conversion. No surprises at the showroom.",
+    "trust3t": "After-sale support",
+    "trust3b": "Towing, mobile service and car wash, from the same team you bought from."
+  },
+  "services": {
+    "title": "What we do",
+    "buySell": {
+      "title": "Buy / sell a car",
+      "body": "Browse cars and trucks, or sell yours. We list it and handle enquiries.",
+      "cta": "Search cars",
+      "link": "Sell my car"
+    },
+    "tow": {
+      "title": "Towing service",
+      "body": "Stuck on the road? Request a tow with your location.",
+      "cta": "Request a tow",
+      "link": "See coverage"
+    },
+    "mobile": {
+      "title": "Mobile car service",
+      "body": "Mechanic comes to you: oil, battery, diagnostics, tyres.",
+      "cta": "Book a visit",
+      "link": "See services"
+    },
+    "content": {
+      "title": "Content creation",
+      "body": "Video, photos and ads for car dealers and brands.",
+      "cta": "Watch our work",
+      "link": "Get a quote"
+    }
+  },
+  "cars": {
+    "title": "Cars for sale",
+    "titles": {
+      "trucks": "Trucks",
+      "vans": "Vans",
+      "evs": "Electric cars",
+      "suvs": "SUVs",
+      "hybrids": "Hybrids",
+      "new": "New cars",
+      "used": "Used cars"
+    },
+    "sort": "Sort",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "filters": "Filters",
+    "applyFilters": "Show results",
+    "clear": "Clear",
+    "make": "Make",
+    "model": "Model",
+    "yearFrom": "Year from",
+    "fuel": "Fuel / EV",
+    "condition": "Condition",
+    "any": "Any",
+    "noResults": "No cars match these filters yet. WhatsApp us and we will find one for you.",
+    "specs": "Specifications",
+    "engine": "Engine",
+    "mileage": "Mileage",
+    "colour": "Colour",
+    "year": "Year",
+    "seats": "Seats",
+    "drive": "Drive",
+    "transmission": "Transmission",
+    "similar": "Similar cars",
+    "whatsapp": "WhatsApp us",
+    "call": "Call now",
+    "enquire": "Send enquiry",
+    "save": "Save to favourites",
+    "saved": "Saved",
+    "share": "Share",
+    "copied": "Link copied",
+    "mileageAsk": "Ask us",
+    "watchReview": "Watch the video review",
+    "reviewSub": "A full walkaround of this exact car by the Alanii Autos team.",
+    "inStock": "Available",
+    "priceLabel": "Price"
+  },
+  "forms": {
+    "name": "Your name",
+    "phone": "Phone number",
+    "email": "Email (optional)",
+    "phoneOrEmail": "Phone or email",
+    "message": "Message",
+    "sending": "Sending…",
+    "required": "Please fill in the required fields.",
+    "error": "Something went wrong. Please try again or WhatsApp us.",
+    "thanksTitle": "Thank you!",
+    "thanksBody": "We will call you within 15 minutes.",
+    "whatsappUs": "WhatsApp us now",
+    "hours": "Opening hours",
+    "emergency": "24/7 towing emergency line",
+    "noAccount": "No account needed."
+  },
+  "tow": {
+    "title": "Request a tow",
+    "intro": "Takes 30 seconds. We call you straight back.",
+    "pickup": "Pick-up location",
+    "useGps": "Use my GPS",
+    "locating": "Locating…",
+    "dropoff": "Drop-off location",
+    "vehicleType": "Vehicle type",
+    "vehicleTypes": {
+      "car": "Car",
+      "truck": "Truck",
+      "van": "Van",
+      "motorbike": "Motorbike"
+    },
+    "problem": "Problem",
+    "problems": {
+      "breakdown": "Breakdown",
+      "flat": "Flat tyre",
+      "accident": "Accident",
+      "battery": "Battery",
+      "other": "Other"
+    },
+    "submit": "Request a tow",
+    "areasTitle": "Pricing and coverage areas",
+    "from": "from"
+  },
+  "service": {
+    "title": "Book a mobile service",
+    "intro": "Pick a service, a place and a time. Our mechanic comes to you.",
+    "listTitle": "Our services",
+    "service": "Service",
+    "where": "Where (address or landmark)",
+    "when": "Date and time",
+    "carModel": "Car make and model",
+    "submit": "Book visit"
+  },
+  "sell": {
+    "title": "Sell my car",
+    "intro": "Short form first. Our team reviews it and calls you with an offer.",
+    "makeModelYear": "Make, model, year",
+    "mileage": "Mileage (km)",
+    "priceWanted": "Price wanted (RWF)",
+    "photos": "Photos (up to 8)",
+    "city": "City",
+    "submit": "Send car",
+    "valuationTitle": "Just want a valuation?",
+    "valuationBody": "Send the same form. We will call with a free estimate, no obligation."
+  },
+  "quote": {
+    "title": "Quote for content",
+    "intro": "Videos, photos and ads for dealers and car brands.",
+    "company": "Name / company",
+    "need": "What do you need",
+    "needs": {
+      "video": "Video",
+      "photos": "Photos",
+      "ads": "Ads",
+      "social": "Social media package"
+    },
+    "budget": "Budget",
+    "deadline": "Deadline",
+    "links": "Links / ideas",
+    "submit": "Get a quote"
+  },
+  "enquiry": {
+    "title": "Enquire about this car",
+    "exportTitle": "Export enquiry",
+    "exportIntro": "Buying from abroad (e.g. China)? Tell us the destination and quantity. We handle paperwork and shipping quotes.",
+    "country": "Destination country",
+    "quantity": "Quantity",
+    "submit": "Send enquiry"
+  },
+  "ev": {
+    "title": "EV charging stations in Rwanda",
+    "intro": "Find a charger near you. Know a station that is missing? Tell us.",
+    "all": "All",
+    "fastDc": "Fast DC",
+    "ac": "AC",
+    "openNow": "Open 24h",
+    "nearby": "Nearby stations",
+    "useLocation": "Use my location",
+    "plugs": "plugs",
+    "directions": "Get directions",
+    "empty": "No stations match this filter.",
+    "addTitle": "Add a new charging station",
+    "addIntro": "Station owners and EV brands: add your charger to the map.",
+    "stationName": "Station name",
+    "address": "Address",
+    "pinHint": "Tap the map to drop a pin, or enter the address.",
+    "connectors": "Connector types",
+    "company": "Contact / company",
+    "submit": "Submit station",
+    "review48": "We review and publish within 48 hours."
+  },
+  "videos": {
+    "title": "Videos",
+    "all": "All",
+    "watchOnYoutube": "Watch on YouTube",
+    "subscribe": "Subscribe",
+    "requestQuote": "Request a quote",
+    "moreVideos": "More videos",
+    "empty": "No videos yet."
+  },
+  "about": {
+    "title": "About Alanii Autos",
+    "body": "Alanii Autos is a Kigali-based car business: we sell cars and trucks, tow, send mobile mechanics, and create car content for dealers and brands."
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Call, WhatsApp, or send a message. We reply fast.",
+    "submit": "Send message"
+  },
+  "faq": {
+    "title": "Frequently asked questions"
+  },
+  "footer": {
+    "services": "Services",
+    "company": "Company",
+    "about": "About us",
+    "faq": "FAQ",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
+  },
+  "cookie": {
+    "message": "We use cookies for analytics and to remember your preferences.",
+    "accept": "OK",
+    "more": "Privacy policy"
+  }
+}

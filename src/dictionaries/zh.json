@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "Alanii Autos | 卢旺达汽车与卡车买卖、出口",
+    "description": "基加利在售汽车与卡车，可出口至中国。拖车、上门保养、电动车充电地图。"
+  },
+  "nav": { "buy": "购车", "sell": "卖车", "tow": "拖车", "service": "上门服务", "content": "视频", "evMap": "充电地图", "contact": "联系我们", "menu": "菜单", "close": "关闭" },
+  "hero": {
+    "tabs": { "find": "找车", "sell": "卖我的车", "tow": "叫拖车", "service": "上门服务" },
+    "searchPlaceholder": "按品牌或车型搜索",
+    "budget": "预算 (RWF)",
+    "bodyType": "车身类型",
+    "searchCars": "搜索车辆",
+    "needHelp": "需要帮助？WhatsApp 联系我们",
+    "viewCar": "查看车辆"
+  },
+  "categories": { "evs": "电动车", "new": "新车", "used": "二手车", "vans": "厢式车", "suvs": "SUV", "hybrids": "混动", "trucks": "卡车", "under10m": "1000万以下" },
+  "home": { "trucksForSale": "卡车出售", "exportEnquiry": "出口询价", "latestArrivals": "最新到货", "seeAll": "查看全部", "view": "查看" },
+  "cars": { "whatsapp": "WhatsApp 联系", "call": "立即致电", "specs": "参数", "similar": "相似车辆" },
+  "enquiry": {
+    "exportTitle": "出口询价",
+    "exportIntro": "从海外（如中国）采购？请告诉我们目的地和数量，我们负责手续与运费报价。",
+    "country": "目的国家",
+    "quantity": "数量",
+    "submit": "提交询价"
+  },
+  "forms": { "name": "姓名", "phone": "电话", "thanksTitle": "谢谢！", "thanksBody": "我们将在15分钟内联系您。", "whatsappUs": "WhatsApp 联系我们" }
+}

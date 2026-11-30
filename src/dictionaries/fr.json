@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "Alanii Autos | Achat, vente, remorquage et entretien au Rwanda",
+    "description": "Voitures et camions à vendre à Kigali, remorquage rapide, mécaniciens mobiles, carte des bornes de recharge et vidéos."
+  },
+  "nav": { "buy": "Acheter", "sell": "Vendre", "tow": "Remorquage", "service": "Service mobile", "content": "Vidéos", "evMap": "Carte VE", "contact": "Contact", "menu": "Menu", "close": "Fermer" },
+  "hero": {
+    "tabs": { "find": "Trouver une voiture", "sell": "Vendre ma voiture", "tow": "Remorquer", "service": "Service mobile" },
+    "searchPlaceholder": "Rechercher par marque ou modèle",
+    "budget": "Budget (RWF)",
+    "anyBudget": "Tout budget",
+    "bodyType": "Carrosserie",
+    "anyBody": "Toute carrosserie",
+    "searchCars": "Rechercher",
+    "needHelp": "Besoin d'aide ? WhatsApp",
+    "towCta": "Demander un remorquage",
+    "serviceCta": "Réserver une visite",
+    "sellCta": "Commencer",
+    "viewCar": "Voir la voiture"
+  },
+  "categories": { "evs": "Électriques", "new": "Neuves", "used": "Occasion", "vans": "Fourgons", "suvs": "SUV", "hybrids": "Hybrides", "trucks": "Camions", "under10m": "Moins de 10M" },
+  "home": {
+    "offerOfWeek": "Offre de la semaine",
+    "browseDeals": "Parcourir les offres",
+    "newInStock": "Nouveautés",
+    "openBudget": "Budget libre",
+    "latestArrivals": "Derniers arrivages",
+    "seeAll": "Tout voir",
+    "view": "Voir",
+    "evTrending": "L'électrique a la cote",
+    "trucksForSale": "Camions à vendre",
+    "exportEnquiry": "Demande d'export",
+    "latestVideos": "Dernières vidéos",
+    "viewMoreVideos": "Plus de vidéos"
+  },
+  "services": {
+    "title": "Nos services",
+    "buySell": { "title": "Acheter / vendre", "cta": "Rechercher", "link": "Vendre ma voiture" },
+    "tow": { "title": "Remorquage", "cta": "Demander un remorquage", "link": "Zones couvertes" },
+    "mobile": { "title": "Service mobile", "cta": "Réserver", "link": "Voir les services" },
+    "content": { "title": "Création de contenu", "cta": "Voir nos vidéos", "link": "Demander un devis" }
+  },
+  "forms": { "name": "Votre nom", "phone": "Téléphone", "thanksTitle": "Merci !", "thanksBody": "Nous vous appelons dans les 15 minutes.", "whatsappUs": "Écrire sur WhatsApp" },
+  "footer": { "services": "Services", "company": "Entreprise", "about": "À propos", "privacy": "Confidentialité", "rights": "Tous droits réservés." }
+}

@@ -1,0 +1,201 @@
+// Alanii Autos data model.
+// SQLite for local development; switch `provider` to "postgresql" (and the
+// adapter in src/lib/db.ts) for production. See README.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ---------- Inventory (cars, trucks, vans, EVs) ----------
+
+enum Condition {
+  NEW
+  USED
+}
+
+enum Fuel {
+  PETROL
+  DIESEL
+  HYBRID
+  ELECTRIC
+}
+
+enum Transmission {
+  AUTOMATIC
+  MANUAL
+}
+
+enum BodyType {
+  SEDAN
+  HATCHBACK
+  SUV
+  PICKUP
+  VAN
+  TRUCK
+  BUS
+  OTHER
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
+
+model Vehicle {
+  id           String        @id @default(cuid())
+  slug         String        @unique // e.g. toyota-prado-2019
+  make         String
+  model        String
+  year         Int
+  priceRwf     Int // all prices stored in RWF; USD/CNY are converted on display
+  listPriceRwf Int? // optional "was" price, used for "Save RWF x vs list"
+  condition    Condition
+  fuel         Fuel
+  transmission Transmission
+  bodyType     BodyType
+  mileageKm    Int? // null = not stated yet
+  city         String        @default("Kigali")
+  engine       String?
+  colour       String?
+  seats        Int?
+  drive        String? // 2WD / 4WD / AWD
+  description  String?
+  photos       Json          // string[] of image URLs
+  badge        String? // admin "special price" badge text
+  youtubeId    String? // video review of this exact car
+  featured     Boolean       @default(false) // shows in the hero slider (max 5)
+  exportable   Boolean       @default(false) // shows "Export enquiry" (trucks default true)
+  status       VehicleStatus @default(AVAILABLE)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  leads        Lead[]
+
+  @@index([bodyType, fuel, condition, priceRwf])
+}
+
+// ---------- Home page merchandising ----------
+
+model Offer {
+  id          String    @id @default(cuid())
+  title       String
+  message     String
+  photo       String?
+  buttonLabel String    @default("See offer")
+  buttonHref  String
+  endsAt      DateTime?
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model BudgetBand {
+  id     String @id @default(cuid())
+  label  String // "Under 5M"
+  maxRwf Int? // null = open budget
+  sort   Int    @default(0)
+}
+
+// ---------- Content / videos ----------
+
+model Video {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  youtubeId   String   @unique
+  title       String
+  description String?
+  tags        Json     // e.g. ["Review","EV"]
+  views       Int?
+  publishedAt DateTime @default(now())
+}
+
+// ---------- Services ----------
+
+model MobileService {
+  id           String  @id @default(cuid())
+  name         String
+  description  String?
+  fromPriceRwf Int?
+  sort         Int     @default(0)
+  active       Boolean @default(true)
+}
+
+model TowArea {
+  id           String  @id @default(cuid())
+  name         String // "Kigali city"
+  fromPriceRwf Int?
+  note         String?
+  sort         Int     @default(0)
+}
+
+// ---------- EV charging map ----------
+
+enum StationSpeed {
+  AC
+  DC_FAST
+}
+
+enum StationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model EvStation {
+  id         String        @id @default(cuid())
+  name       String
+  address    String
+  city       String        @default("Kigali")
+  lat        Float
+  lng        Float
+  connectors Json          // ["CCS2","GB/T","Type 2"]
+  speed      StationSpeed  @default(AC)
+  powerKw    Int?
+  plugs      Int           @default(1)
+  hours      String        @default("24h")
+  open24h    Boolean       @default(false)
+  brand      String?
+  contact    String?
+  status     StationStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+}
+
+// ---------- Every form submission lands here (admin dashboard) ----------
+
+enum LeadType {
+  TOW
+  SERVICE
+  SELL
+  QUOTE
+  ENQUIRY
+  EXPORT
+  STATION
+  CONTACT
+}
+
+enum LeadStatus {
+  NEW
+  CALLED
+  DONE
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  type      LeadType
+  status    LeadStatus @default(NEW)
+  name      String
+  phone     String
+  email     String?
+  data      Json       // form-specific fields
+  notes     String?
+  vehicle   Vehicle?   @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  vehicleId String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([status, type, createdAt])
+}

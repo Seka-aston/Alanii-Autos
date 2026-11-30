@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT machine-assisted Kinyarwanda. Must be reviewed by a native speaker before launch.",
+  "nav": { "buy": "Gura", "sell": "Gurisha", "tow": "Gukurura imodoka", "service": "Serivisi aho uri", "content": "Amashusho", "evMap": "Ikarita ya EV", "contact": "Twandikire", "menu": "Ibikubiyemo", "close": "Funga" },
+  "hero": {
+    "tabs": { "find": "Shaka imodoka", "sell": "Gurisha imodoka yanjye", "tow": "Kurura imodoka", "service": "Serivisi aho uri" },
+    "searchPlaceholder": "Shakisha ukoresheje ubwoko cyangwa moderi",
+    "searchCars": "Shakisha imodoka",
+    "needHelp": "Ukeneye ubufasha? Twandikire kuri WhatsApp"
+  },
+  "categories": { "evs": "Iz'amashanyarazi", "new": "Nshya", "used": "Zakoreshejwe", "trucks": "Amakamyo" },
+  "forms": { "name": "Amazina yawe", "phone": "Nimero ya telefoni", "thanksTitle": "Murakoze!", "thanksBody": "Turaguhamagara mu minota 15." }
+}
