@@ -103,12 +103,14 @@ async function sendWhatsApp(lead: LeadSummary): Promise<ChannelResult> {
     return { channel: "whatsapp", status: "skipped", detail: "WHATSAPP_* env vars not set" };
   }
   const template = process.env.WHATSAPP_TEMPLATE;
-  // Template body (create it in Meta exactly like this, category Utility):
-  //   {{1}}
+  // Template body (create it in Meta exactly like this, category Utility, name new_request).
+  // Meta rejects templates that start or end with a variable, hence the fixed first/last lines.
+  //   New website request: {{1}}
   //   Name: {{2}}
   //   Phone: {{3}}
-  //   {{4}}
+  //   Details: {{4}}
   //   Open in admin: {{5}}
+  //   Please call the customer back quickly.
   const message = template
     ? {
         type: "template",
