@@ -6,6 +6,7 @@ import { checkPassword, createSession, destroySession, requireAdmin } from "@/li
 import { db } from "@/lib/db";
 import { tags } from "@/lib/queries";
 import { parseYouTubeId } from "@/lib/youtube";
+import { notifyTeam, type ChannelResult } from "@/lib/notify";
 import { isOwnPhotoUrl } from "@/lib/uploads";
 import { slugify } from "@/lib/utils";
 import { BodyType, Condition, Fuel, LeadStatus, StationStatus, Transmission, VehicleStatus } from "@/generated/prisma/enums";
@@ -200,4 +201,19 @@ export async function saveTowArea(fd: FormData) {
   else await db.towArea.create({ data });
   updateTag(tags.services);
   revalidatePath("/admin/services");
+}
+
+export type TestAlertState = { results?: ChannelResult[] };
+
+/** Admin → Team alerts: send a fake request through both channels and report what happened. */
+export async function sendTestAlert(_: TestAlertState): Promise<TestAlertState> {
+  await requireAdmin();
+  const results = await notifyTeam({
+    id: "test",
+    type: "TOW",
+    name: "Test customer",
+    phone: "+250 788 000 000",
+    data: { pickup: "Kigali Heights", dropoff: "Alanii Autos garage", vehicleType: "Toyota RAV4", message: "This is a test alert from the admin." },
+  });
+  return { results };
 }

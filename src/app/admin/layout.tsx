@@ -14,6 +14,7 @@ const nav = [
   ["/admin/videos", "Videos"],
   ["/admin/stations", "EV stations"],
   ["/admin/services", "Services & tow areas"],
+  ["/admin/alerts", "Team alerts"],
 ] as const;
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {

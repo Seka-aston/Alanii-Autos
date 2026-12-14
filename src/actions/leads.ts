@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import type { z } from "zod";
 import type { LeadType } from "@/generated/prisma/enums";
 import type { Prisma } from "@/generated/prisma/client";
@@ -61,7 +62,8 @@ async function saveLead<S extends z.ZodType>(
     const extra = await opts.extra?.(data, lead.id);
     const fullData = { ...(data as object), ...(extra ?? {}) } as Record<string, unknown>;
     if (extra) await db.lead.update({ where: { id: lead.id }, data: { data: fullData as Prisma.InputJsonValue } });
-    await notifyTeam({ id: lead.id, type, ...person, data: fullData });
+    // Send alerts after the response so the customer sees "Thank you" right away.
+    after(() => notifyTeam({ id: lead.id, type, ...person, data: fullData }));
     return { ok: true };
   } catch (e) {
     console.error(`[lead:${type}]`, e);
