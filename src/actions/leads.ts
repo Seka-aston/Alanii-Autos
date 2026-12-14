@@ -1,14 +1,12 @@
 "use server";
 
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { randomUUID } from "node:crypto";
 import type { z } from "zod";
 import type { LeadType } from "@/generated/prisma/enums";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { verifyHuman } from "@/lib/captcha";
 import { notifyTeam } from "@/lib/notify";
+import { isOwnPhotoUrl } from "@/lib/uploads";
 import {
   contactSchema,
   enquirySchema,
@@ -110,32 +108,20 @@ export async function submitContact(_: FormState, fd: FormData) {
 }
 
 const MAX_PHOTOS = 8;
-const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
-const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 export async function submitSell(_: FormState, fd: FormData) {
-  const files = fd
-    .getAll("photos")
-    .filter((f): f is File => f instanceof File && f.size > 0)
+  // Photos were uploaded from the browser to Vercel Blob; only their URLs arrive here.
+  const photos = fd
+    .getAll("photoUrls")
+    .filter((u): u is string => typeof u === "string" && u.length > 0)
     .slice(0, MAX_PHOTOS);
-  if (files.some((f) => !IMAGE_TYPES[f.type] || f.size > MAX_PHOTO_BYTES)) {
+  if (photos.some((u) => !isOwnPhotoUrl(u, "sell"))) {
     return { ok: false, error: "validation", fields: ["photos"] } satisfies FormState;
   }
+  fd.delete("photoUrls");
   return saveLead("SELL", sellSchema, fd, {
     person: (d) => ({ name: d.name, phone: d.phone }),
-    // TODO(prod): upload to object storage (S3 / R2 / Cloudinary) instead of local disk.
-    extra: async (_d, leadId) => {
-      if (!files.length) return;
-      const dir = path.join(process.cwd(), "public", "uploads", "sell", leadId);
-      await mkdir(dir, { recursive: true });
-      const photos: string[] = [];
-      for (const f of files) {
-        const file = `${randomUUID()}.${IMAGE_TYPES[f.type]}`;
-        await writeFile(path.join(dir, file), Buffer.from(await f.arrayBuffer()));
-        photos.push(`/uploads/sell/${leadId}/${file}`);
-      }
-      return { photos };
-    },
+    extra: async () => (photos.length ? { photos } : undefined),
   });
 }
 

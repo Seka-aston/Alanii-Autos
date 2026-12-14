@@ -3,7 +3,7 @@
 Mobile-first website for **Alanii Autos**, a Kigali car business that sells, rents, tows and services cars.
 It's built from the *Alanii Autos Website Design Brief* (22 Nov 2026).
 
-**Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Prisma 7 (SQLite in dev, Postgres in prod) · Leaflet + OpenStreetMap · Zod.
+**Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Prisma 7 + Postgres (Neon) · Vercel Blob for photos · hosted on Vercel · Leaflet + OpenStreetMap · Zod.
 
 > `AGENTS.md` is written by Next.js. This Next.js version changes APIs (for example, `middleware` is now `proxy`, and `cacheComponents` is on).
 > Read `node_modules/next/dist/docs/` before changing routing or caching code.
@@ -11,20 +11,29 @@ It's built from the *Alanii Autos Website Design Brief* (22 Nov 2026).
 ## Quick start
 
 ```bash
-cp .env.example .env        # then edit ADMIN_PASSWORD and SESSION_SECRET
+cp .env.example .env        # site settings, ADMIN_PASSWORD, SESSION_SECRET
+vercel link                 # once: link this folder to the Vercel project
+vercel env pull .env.local  # database + Blob credentials for development
 npm install                 # also runs `prisma generate`
-npm run db:migrate          # creates prisma/dev.db
-npm run db:seed             # sample cars, trucks, EVs, stations, videos (all fake)
 npm run dev                 # http://localhost:3000 → redirects to /en
 ```
 
 Admin is at **/admin** and uses the password in `ADMIN_PASSWORD`.
 
+### Hosting
+
+- **Vercel** project `alanii-autos`, connected to GitHub: every push to `main` deploys to production, other branches get preview URLs. Functions run in `fra1` (Frankfurt), next to the database (`vercel.json`).
+- **Database:** Neon Postgres via the Vercel integration (`DATABASE_URL` pooled for the app, `DATABASE_URL_UNPOOLED` for migrations). The `vercel-build` script runs `prisma migrate deploy` before every build, so committed migrations apply automatically.
+- **Photos:** Vercel Blob. Browsers compress photos and upload them directly (`/api/upload` issues tokens; `vehicles/` uploads need an admin session). Seed cars use files in `public/cars/`.
+- **Env vars** live in Vercel → Project → Settings → Environment Variables. Change them there, then redeploy.
+
+> ⚠️ `db:seed` / `db:reset` replace **all** data. The seed refuses to run once real customer requests exist (override with `SEED_FORCE=1`). Check which database `.env.local` points at before running them.
+
 | Script | What it does |
 | --- | --- |
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run typecheck` / `lint` | `tsc --noEmit` / ESLint |
-| `npm run db:migrate` | Create or apply Prisma migrations |
+| `npm run db:migrate` | Create a new migration after changing `schema.prisma` (commit it; Vercel applies it) |
 | `npm run db:seed` / `db:reset` | Seed sample data / wipe and reseed |
 | `npm run db:studio` | Prisma Studio (raw DB browser) |
 | `npm run import:stations -- file.csv [--approve]` | Bulk-import EV stations from CSV |
@@ -57,10 +66,10 @@ Admin is at **/admin** and uses the password in `ADMIN_PASSWORD`.
 
 ## Before launch (TODO)
 
-1. **Brand assets.** Put the supplied logo in `public/brand/` and swap the placeholder in `components/layout/Logo.tsx`. Add a favicon and OG image.
+1. ~~Brand assets~~ Done (logo, favicon). An OG share image is still to do.
 2. **Real content.** Replace all seed data: cars, the **placeholder YouTube IDs**, and the **demo EV stations**. Fill in the real address, phones and socials in `.env` and `lib/site.ts`.
-3. **Production DB.** Change `provider` in `prisma/schema.prisma` to `postgresql`, swap `PrismaBetterSqlite3` for `@prisma/adapter-pg` in `src/lib/db.ts`, `prisma/seed.ts` and `scripts/import-stations.ts`, then re-create the migrations.
-4. **Photo storage.** "Sell my car" photos and admin vehicle photos currently use local disk and URLs. Move them to S3/R2/Cloudinary with real uploads, and compress images in the browser before sending.
+3. ~~Production DB~~ Done: Neon Postgres.
+4. ~~Photo storage~~ Done: Vercel Blob with in-browser compression.
 5. **WhatsApp.** Register a message template in Meta Business. Free-form text only reaches the team inside a 24 h window.
 6. **Translations.** French covers the main UI. Kinyarwanda is a **draft that needs native review**. Chinese covers navigation, trucks and export. All remaining strings fall back to English.
 7. **Currency rates.** `NEXT_PUBLIC_RATE_USD` / `NEXT_PUBLIC_RATE_CNY` are fixed numbers. Consider a daily FX job or an admin setting.

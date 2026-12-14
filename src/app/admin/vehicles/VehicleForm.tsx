@@ -1,6 +1,7 @@
 import type { Vehicle } from "@/generated/prisma/client";
 import { BodyType, Condition, Fuel, Transmission, VehicleStatus } from "@/generated/prisma/enums";
 import { saveVehicle } from "@/actions/admin";
+import { PhotoUploader } from "@/components/forms/PhotoUploader";
 import { asStringArray } from "@/lib/utils";
 
 function Input({ name, label, v, type = "text", required }: { name: string; label: string; v?: string | number | null; type?: string; required?: boolean }) {
@@ -46,10 +47,16 @@ export function VehicleForm({ v }: { v?: Vehicle }) {
       <Input name="badge" label="Badge (e.g. Special price)" v={v?.badge} />
       <Input name="slug" label="URL slug (auto if empty)" v={v?.slug} />
       <Input name="youtube" label="YouTube review link (optional)" v={v?.youtubeId ? `https://youtu.be/${v.youtubeId}` : undefined} />
-      <label className="block sm:col-span-3">
-        <span className="field-label">Photo URLs (one per line)</span>
-        <textarea name="photos" rows={4} defaultValue={asStringArray(v?.photos).join("\n")} className="field" />
-      </label>
+      <div className="sm:col-span-3">
+        <PhotoUploader
+          name="photos"
+          folder="vehicles"
+          max={12}
+          initial={asStringArray(v?.photos)}
+          label="Photos"
+          hint="Up to 12. The first photo is the cover; tap the star to change it. Photos are resized before upload."
+        />
+      </div>
       <label className="block sm:col-span-3">
         <span className="field-label">Description</span>
         <textarea name="description" rows={4} defaultValue={v?.description ?? ""} className="field" />

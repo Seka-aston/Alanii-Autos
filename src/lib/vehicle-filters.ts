@@ -46,10 +46,10 @@ export function toWhere(f: VehicleFilters): Prisma.VehicleWhereInput {
   if (f.body) where.bodyType = f.body;
   if (f.fuel) where.fuel = f.fuel;
   if (f.condition) where.condition = f.condition;
-  if (f.make) where.make = { equals: f.make };
+  if (f.make) where.make = { equals: f.make, mode: "insensitive" };
   if (f.min || f.max) where.priceRwf = { gte: f.min, lte: f.max };
   if (f.yearFrom) where.year = { gte: f.yearFrom };
-  if (f.q) where.OR = [{ make: { contains: f.q } }, { model: { contains: f.q } }];
+  if (f.q) where.OR = [{ make: { contains: f.q, mode: "insensitive" } }, { model: { contains: f.q, mode: "insensitive" } }];
   return where;
 }
 

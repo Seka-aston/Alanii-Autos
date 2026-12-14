@@ -8,9 +8,10 @@
  * `connectors` is pipe-separated, e.g. "CCS2|GB/T". `speed` is AC or DC_FAST.
  * Imported rows are PENDING unless --approve is passed.
  */
-import "dotenv/config";
+import { config } from "dotenv";
+config({ path: [".env.local", ".env"], quiet: true });
 import { readFileSync } from "node:fs";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
 const [file, flag] = process.argv.slice(2);
@@ -47,7 +48,7 @@ function parseCsv(text: string) {
 }
 
 const db = new PrismaClient({
-  adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? "file:./prisma/dev.db" }),
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
 async function main() {

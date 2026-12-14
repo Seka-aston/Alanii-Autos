@@ -6,6 +6,7 @@ import { checkPassword, createSession, destroySession, requireAdmin } from "@/li
 import { db } from "@/lib/db";
 import { tags } from "@/lib/queries";
 import { parseYouTubeId } from "@/lib/youtube";
+import { isOwnPhotoUrl } from "@/lib/uploads";
 import { slugify } from "@/lib/utils";
 import { BodyType, Condition, Fuel, LeadStatus, StationStatus, Transmission, VehicleStatus } from "@/generated/prisma/enums";
 
@@ -73,8 +74,8 @@ export async function saveVehicle(fd: FormData) {
     seats: int(fd, "seats"),
     drive: optStr(fd, "drive"),
     description: optStr(fd, "description"),
-    // TODO: replace with direct image uploads to object storage.
-    photos: str(fd, "photos").split(/\s+/).filter((u) => /^(https?:\/\/|\/)/.test(u)),
+    // Uploaded from the browser to Vercel Blob (PhotoUploader); seed cars use /cars/… files.
+    photos: fd.getAll("photos").filter((u): u is string => typeof u === "string" && isOwnPhotoUrl(u, "vehicles")).slice(0, 12),
     badge: optStr(fd, "badge"),
     youtubeId: parseYouTubeId(str(fd, "youtube")),
     featured: fd.get("featured") === "on",

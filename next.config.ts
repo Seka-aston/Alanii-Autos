@@ -11,18 +11,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  experimental: {
-    serverActions: {
-      // "Sell my car" accepts up to 8 photos (3MB each, enforced in the action).
-      bodySizeLimit: "26mb",
-    },
-  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com" },
+      // Uploaded photos (Vercel Blob)
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],
   },
-  serverExternalPackages: ["better-sqlite3"],
 };
 
 export default nextConfig;

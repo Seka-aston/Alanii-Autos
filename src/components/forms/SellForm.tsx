@@ -3,6 +3,7 @@
 import { submitSell } from "@/actions/leads";
 import type { Dictionary } from "@/lib/i18n";
 import { Field, FormShell, PersonFields } from "./FormShell";
+import { PhotoUploader } from "./PhotoUploader";
 
 export function SellForm({ dict }: { dict: Pick<Dictionary, "forms" | "sell"> }) {
   const { forms: f, sell: s } = dict;
@@ -14,11 +15,7 @@ export function SellForm({ dict }: { dict: Pick<Dictionary, "forms" | "sell"> })
         <Field label={s.mileage} name="mileageKm" type="number" inputMode="numeric" />
         <Field label={s.priceWanted} name="priceWantedRwf" type="number" inputMode="numeric" />
       </div>
-      <div>
-        <label htmlFor="f-photos" className="field-label">{s.photos}</label>
-        {/* TODO: compress client-side before upload to save mobile data. */}
-        <input id="f-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple className="field py-3" />
-      </div>
+      <PhotoUploader name="photoUrls" folder="sell" label={s.photos} hint="Up to 8 photos. They are resized on your phone first to save data." />
       <Field label={s.city} name="city" required defaultValue="Kigali" />
     </FormShell>
   );

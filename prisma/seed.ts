@@ -10,14 +10,15 @@
  *
  * Run: npm run db:seed
  */
-import "dotenv/config";
+import { config } from "dotenv";
+config({ path: [".env.local", ".env"], quiet: true });
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
 const db = new PrismaClient({
-  adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? "file:./prisma/dev.db" }),
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -203,6 +204,13 @@ const videos: Array<{ id: string; title: string; date: string; views?: number; t
 ];
 
 async function main() {
+  // The seed replaces ALL data (including customer requests). Refuse on a
+  // database that already has real leads unless explicitly forced.
+  const leads = await db.lead.count();
+  if (leads > 0 && process.env.SEED_FORCE !== "1") {
+    console.error(`Refusing to seed: the database has ${leads} customer request(s). Set SEED_FORCE=1 to wipe it anyway.`);
+    process.exit(1);
+  }
   await db.$transaction([
     db.lead.deleteMany(),
     db.vehicle.deleteMany(),

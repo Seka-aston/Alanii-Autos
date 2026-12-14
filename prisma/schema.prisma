@@ -1,6 +1,5 @@
 // Alanii Autos data model.
-// SQLite for local development; switch `provider` to "postgresql" (and the
-// adapter in src/lib/db.ts) for production. See README.
+// PostgreSQL (Neon on Vercel). Runtime uses @prisma/adapter-pg (src/lib/db.ts).
 
 generator client {
   provider = "prisma-client"
@@ -8,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 // ---------- Inventory (cars, trucks, vans, EVs) ----------

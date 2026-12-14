@@ -1,14 +1,10 @@
 import "server-only";
 import { PrismaClient } from "@/generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-// Production (Postgres): swap the adapter for
-//   import { PrismaPg } from "@prisma/adapter-pg";
-//   new PrismaPg({ connectionString: process.env.DATABASE_URL })
 function createClient() {
-  const adapter = new PrismaBetterSqlite3({
-    url: process.env.DATABASE_URL ?? "file:./prisma/dev.db",
-  });
+  // DATABASE_URL is Neon's pooled connection string (set by the Vercel integration).
+  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
   return new PrismaClient({ adapter });
 }
 
